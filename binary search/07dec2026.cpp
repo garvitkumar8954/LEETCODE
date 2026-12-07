@@ -1,6 +1,6 @@
 //leetcode 2780
 //minimum index of a valid split
-//today i solved only one problem 
+//today i solved only one problemm
 class Solution {
 public:
     int check(vector<int>&arr,int peak,int freq){
