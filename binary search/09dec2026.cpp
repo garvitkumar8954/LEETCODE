@@ -28,3 +28,40 @@ public:
 }
 
 };
+
+
+//leetcode 1800
+//Maximum Ascending Subarray Sum
+class Solution {
+public:
+    int maxAscendingSum(vector<int>& arr) {
+    long long sum=0;
+    long long maxi=INT_MIN;
+    for(int i=0;i<arr.size();i++){
+        if(i>0 && arr[i-1]>=arr[i]) sum=0;
+        sum+=arr[i];
+        maxi=max(maxi,sum);
+    }   
+    return maxi;
+    }
+};
+
+//Maximum subarray
+//leetcode 53
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+    int n=nums.size();
+    int sum=0,maxi=INT_MIN;
+    for (int i=0;i<n;i++){
+        sum+=nums[i];
+        if(sum>maxi){
+            maxi=sum;
+        }
+        if(sum<0){
+            sum=0;
+        }
+    } 
+    return maxi;   
+    }
+};
