@@ -22,3 +22,33 @@ public:
     return max(maxi,tsum-mini);
     }
 };
+
+//Minimum Operations to Reduce X to Zero
+//leetcode 1658 optimal
+
+class Solution {
+public:
+    int minOperations(vector<int>& arr, int x) {
+    long long sum=accumulate(arr.begin(),arr.end(),0);
+    int n=arr.size();
+    long long req=sum-x;
+    if(req==0) return n;
+    if(req<0) return -1;
+    int left=0;
+    bool flag=false;
+    int maxi=INT_MIN;
+    long long tsum=0;
+    for(int i=0;i<n;i++){
+        tsum+=(long long)arr[i];
+        while(i>=left && tsum>req){
+            tsum-=(long long )arr[left++];
+        }
+        if(tsum==req){
+            maxi=max(maxi,i-left+1);
+            flag =true;
+        }
+    } 
+    if(flag) return n-maxi;
+    return -1;   
+    }
+};
