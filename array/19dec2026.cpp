@@ -39,3 +39,20 @@ public:
         return ans;
     }
 };
+
+//leetode - Is prefix string 
+//leetocode 1961
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+    string curr=words[0];
+    if(words[0].size()>s.size()) return false;
+    if(words[0]!=s.substr(0,words[0].size())) return false;
+    if(curr==s) return true;
+    for(int i=1;i<words.size();i++){
+        curr+=words[i];
+        if(curr==s) return true;
+    }    
+    return false;
+    }
+};
