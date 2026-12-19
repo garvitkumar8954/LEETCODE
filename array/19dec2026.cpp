@@ -56,3 +56,23 @@ public:
     return false;
     }
 };
+
+//leetcode 2959
+// Length of Longest Subarray With at Most K Frequency
+class Solution {
+public:
+    int maxSubarrayLength(vector<int>& arr, int k) {
+    unordered_map<int,int>mpp;
+    int left=0;
+    int maxi=0;
+    for(int i=0;i<arr.size();i++){
+        mpp[arr[i]]++;
+        while(mpp[arr[i]]>k){
+            mpp[arr[left]]--;
+            left++;
+        }
+        maxi=max(maxi,i-left+1);
+    } 
+    return maxi;  
+    }
+};
