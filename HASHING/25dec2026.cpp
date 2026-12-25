@@ -26,3 +26,22 @@ public:
     return maxi;
     }
 };
+
+
+//leetcode 2177
+// Find Three Consecutive Integers That Sum to a Given Number
+// //Time & Space - Complexity ==> O(1) & O(1) Respectively
+class Solution {
+public:
+    vector<long long> sumOfThree(long long num) {
+    if(num%3!=0) return {};  /*return empty list because 
+                            Num that is not multiple of                         
+                            cannot have 3 consecutive element that have sum equal to Num*/
+    long long ans=num/3;
+    vector<long long > arr;
+    arr.push_back(ans-1);
+    arr.push_back(ans);
+    arr.push_back(ans+1);
+    return arr;
+    }
+};
