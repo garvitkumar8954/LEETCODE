@@ -33,3 +33,43 @@ public:
 
     }
 };
+
+//Leetcode 2909
+//Minimum Sum of Mountain Triplets II
+class Solution {
+public:
+    int minimumSum(vector<int>& arr) {
+        int n = arr.size();
+
+        vector<int> lmin(n);
+        vector<int> rmin(n);
+
+        int mini = arr[0];
+
+        for(int i = 0; i < n; i++) {
+            if(arr[i] < mini) {
+                mini = arr[i];
+            }
+            lmin[i] = mini;
+        }
+
+        mini = arr[n-1];
+
+        for(int i = n-1; i >= 0; i--) {
+            if(arr[i] < mini) {
+                mini = arr[i];
+            }
+            rmin[i] = mini;
+        }
+
+        int ans = INT_MAX;
+
+        for(int i = 1; i < n-1; i++) {
+            if(arr[i] > lmin[i] && arr[i] > rmin[i]) {
+                ans = min(ans, arr[i] + lmin[i] + rmin[i]);
+            }
+        }
+
+        return ans == INT_MAX ? -1 : ans;
+    }
+};
