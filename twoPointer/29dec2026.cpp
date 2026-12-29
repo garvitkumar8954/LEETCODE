@@ -25,3 +25,29 @@ public:
     return ans;
     }
 };
+
+
+
+//Container with most water
+//Leetcode 11
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+    int n=height.size();
+    int left=0;
+    int right=n-1;
+    long long maxi=0;
+    while(left<=right){   //Using two pointer approch
+        long long sum=min(height[left],height[right])*(right-left);
+        maxi=max(sum,maxi);
+        if(height[left]<=height[right]){
+            left++;        //if leftmost is smaller then the 
+        }                  //only posibility is that we can find bigger height in right side if possible
+        else {
+            right--;
+        }
+    }
+    return maxi;
+
+    }
+};
